@@ -15,7 +15,8 @@ My work learning object detection with YOLO11 (Ultralytics) for aerial and drone
 | 50-epoch model | `train_production.py` | 50-epoch VisDrone training run |
 | 50-epoch model | `flight_telemetry_2.py` | Telemetry with the 50-epoch model |
 | Augmentation | `augment_data.py` | Single-image Albumentations demo (flip, noise, blur, brightness) |
-| Augmentation | `100_augment.py`, `mass_augment.py` | Builds a weather-augmented copy of the VisDrone training set (rain, fog, blur) |
+| Augmentation | `100_augment.py`, `mass_augment.py` | Builds **Vayu**, a weather-augmented copy of the VisDrone training set (rain, fog, blur) |
+| Augmentation | `force_multiply.py` | Builds any of my three augmented sets: **Vayu** (weather), **Ratri** (night) and **Surya** (sun glare) |
 | Augmentation | `test_run.py` | Runs the clean-data model on augmented images |
 | Weather training | `VisDrone_Weather.yaml`, `train_weather.py` | Trains on clean + augmented images together |
 | Tracking | `drone_test.py`, `custom_bytetrack.yaml` | Tracks objects through video with BoT-SORT and saves an annotated HUD video |
@@ -31,7 +32,7 @@ All VisDrone scores are on the clean VisDrone validation set.
 |---|---|---|---|---|
 | 1-epoch baseline | VisDrone | 1 | 0.108 | `runs/detect/train` |
 | 50-epoch model | VisDrone | 50 | 0.287 | `runs/detect/aerospace_tracking/visdrone_50_epochs_v4` |
-| Weather-trained model | VisDrone + 5,434 augmented images | 50 | 0.300 | `runs/detect/aerospace_tracking/visdrone_weather_hardened` |
+| Weather-trained model | VisDrone + Vayu (5,434 images) | 50 | 0.300 | `runs/detect/aerospace_tracking/visdrone_weather_hardened` |
 | 3-class model (first build) | Ball + carton + plastic bottle | 50 | 0.841* | `runs/detect/train-2` |
 
 \* The first 3-class build validated on its own training images, so this score is inflated. `build_dataset.py` now builds a proper held-out validation split.
@@ -41,6 +42,18 @@ All VisDrone scores are on the clean VisDrone validation set.
 Each run folder has `results.csv`, `args.yaml`, the training curves, confusion matrices, and sample train/validation batches. `weights/best.pt` (and `best.onnx` where exported) are the final models.
 
 `hud_tracking_output*.mp4` are tracking runs on downloaded footage. One run (`hud_tracking_output4.mp4`, 125 MB) is left out because it's over GitHub's 100 MB file limit.
+
+## My augmented datasets
+
+I built three force-multiplied versions of the VisDrone training set, each named for the condition it simulates:
+
+| Dataset | Meaning | Simulates | Images |
+|---|---|---|---|
+| **Vayu** (वायु) | wind | rain, fog, motion blur | 5,434 |
+| **Ratri** (रात्रि) | night | darkness, faded colour, high-ISO sensor noise, monochrome cameras | 6,471 |
+| **Surya** (सूर्य) | sun | glare, sun flare, over-exposure, hard shadows, heat haze | 6,471 |
+
+They aren't in the repo (about 9 GB together). `python force_multiply.py <vayu|ratri|surya>` rebuilds any of them from VisDrone.
 
 ## Running it
 

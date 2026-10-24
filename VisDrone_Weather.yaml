@@ -4,7 +4,7 @@ path: ../datasets  # Base dataset directory
 # The Bridge: Feed the model both the clean data AND the augmented weather data
 train: 
   - VisDrone/images/train
-  - VisDrone_Augmented/images
+  - Vayu/images  # my weather-augmented copy of the training set
 
 # Validation and Testing remain clean (never test on augmented data)
 val: VisDrone/images/val

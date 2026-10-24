@@ -7,8 +7,8 @@ import os
 INPUT_IMAGES = "datasets/VisDrone/images/train/"
 INPUT_LABELS = "datasets/VisDrone/labels/train/"
 
-OUTPUT_IMAGES = "datasets/VisDrone_Augmented/images/"
-OUTPUT_LABELS = "datasets/VisDrone_Augmented/labels/"
+OUTPUT_IMAGES = "datasets/Vayu/images/"
+OUTPUT_LABELS = "datasets/Vayu/labels/"
 
 # Ensure the new directories exist before writing
 os.makedirs(OUTPUT_IMAGES, exist_ok=True)
@@ -77,11 +77,11 @@ for img_path in image_paths:
             
             # Save the new artificially degraded image
             new_image_bgr = cv2.cvtColor(transformed['image'], cv2.COLOR_RGB2BGR)
-            new_img_out = os.path.join(OUTPUT_IMAGES, f"{filename}_aug.jpg")
+            new_img_out = os.path.join(OUTPUT_IMAGES, f"{filename}_vayu.jpg")
             cv2.imwrite(new_img_out, new_image_bgr)
             
             # Save the new mathematically aligned bounding box coordinates
-            new_label_out = os.path.join(OUTPUT_LABELS, f"{filename}_aug.txt")
+            new_label_out = os.path.join(OUTPUT_LABELS, f"{filename}_vayu.txt")
             with open(new_label_out, 'w') as f:
                 for box, cls_id in zip(transformed['bboxes'], transformed['class_labels']):
                     # Reformat back to standard YOLO structure: [class x_c y_c w h]
@@ -94,4 +94,4 @@ for img_path in image_paths:
             if failed <= 5:
                 print(f"Skipped {filename}: {e}")
 
-print(f"Data Augmentation Complete. {written} written, {failed} failed. Output routed to datasets/VisDrone_Augmented/")
+print(f"Data Augmentation Complete. {written} written, {failed} failed. Output routed to datasets/Vayu/")
