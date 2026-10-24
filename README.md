@@ -53,7 +53,17 @@ I built three force-multiplied versions of the VisDrone training set, each named
 | **Ratri** (रात्रि) | night | darkness, faded colour, high-ISO sensor noise, monochrome cameras | 6,471 |
 | **Surya** (सूर्य) | sun | glare, sun flare, over-exposure, hard shadows, heat haze | 6,471 |
 
-They aren't in the repo (about 9 GB together). `python force_multiply.py <vayu|ratri|surya>` rebuilds any of them from VisDrone.
+All three are on the [datasets-v1 release](https://github.com/rithwikspgr/yolo-drone-vision/releases/tag/datasets-v1), about 9.7 GB in 9 zip files. Each zip is a standalone part, and every part of a set unzips into the same folder:
+
+```bash
+mkdir -p datasets && cd datasets
+gh release download datasets-v1 -R rithwikspgr/yolo-drone-vision
+for f in *_part*.zip; do unzip -q "$f"; done
+```
+
+That gives `datasets/Vayu`, `datasets/Ratri` and `datasets/Surya`, each with `images/` and `labels/` in YOLO format (same 10 classes as VisDrone). `python force_multiply.py <vayu|ratri|surya>` can also rebuild any of them from VisDrone.
+
+These sets are derived from the VisDrone2019-DET training images and labels (Zhu et al., [Detection and Tracking Meet Drones Challenge](https://arxiv.org/abs/2001.06303), IEEE TPAMI 2021), so VisDrone's terms of use apply to them too. The original VisDrone data isn't re-uploaded here; get it from the [official source](https://github.com/VisDrone/VisDrone-Dataset).
 
 ## Running it
 

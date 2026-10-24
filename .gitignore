@@ -27,3 +27,6 @@ __pycache__/
 
 # Local backups
 _backup*/
+
+# Zipped dataset parts for the GitHub release
+release/
