@@ -1,0 +1,6 @@
+path: Custom_Merged_Dataset
+train: train/images
+val: train/images # Using the train set for quick validation validation. 
+
+nc: 3
+names: ['ball', 'carton', 'plastic_bottle']

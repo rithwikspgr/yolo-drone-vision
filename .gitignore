@@ -1,0 +1,29 @@
+# Datasets and downloads (too large, and not mine to redistribute)
+datasets/
+Custom_Merged_Dataset/
+SoccerNet-Ball-1/
+carton-1/
+Plastic-Bottles-1/
+*.zip
+*.cache
+
+# Pretrained base weights and sample image (Ultralytics downloads these itself)
+/yolo11n.pt
+/bus.jpg
+
+# Intermediate checkpoints and weights from runs I stopped early
+last.pt
+runs/detect/aerospace_tracking/visdrone_50_epochs/weights/
+runs/detect/aerospace_tracking/visdrone_50_epochs_v2/weights/
+
+# Over GitHub's 100 MB file limit
+hud_tracking_output4.mp4
+
+# Python and macOS clutter
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+
+# Local backups
+_backup*/

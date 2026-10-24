@@ -1,0 +1,25 @@
+# VisDrone Aerospace Dataset - Weather & Spatial Augmented
+path: ../datasets  # Base dataset directory
+
+# The Bridge: Feed the model both the clean data AND the augmented weather data
+train: 
+  - VisDrone/images/train
+  - VisDrone_Augmented/images
+
+# Validation and Testing remain clean (never test on augmented data)
+val: VisDrone/images/val
+test: VisDrone/images/test
+
+# Classes
+nc: 10
+names:
+  0: pedestrian
+  1: people
+  2: bicycle
+  3: car
+  4: van
+  5: truck
+  6: tricycle
+  7: awning-tricycle
+  8: bus
+  9: motor

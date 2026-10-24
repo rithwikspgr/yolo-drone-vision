@@ -1,0 +1,7 @@
+tracker_type: bytetrack # (str) Tracker backend
+track_high_thresh: 0.25 # (float) First-stage match threshold
+track_low_thresh: 0.1   # (float) Second-stage threshold for low-score matches
+new_track_thresh: 0.6   # (float) Threshold to initialize a new track
+track_buffer: 240       # Increased from 30 to 240 frames (8 s at 30 fps) to survive long occlusions
+match_thresh: 0.8       # (float) Association similarity threshold (IoU/cost)
+fuse_score: True        # (bool) Fuse detection score with motion/IoU for matching
